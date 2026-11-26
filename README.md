@@ -1,26 +1,29 @@
 # DT002G Project – Group X
 
-> Replace this heading with your project title. Keep the "Setup" and "How we work" sections until the course ends.
+> Replace this heading with your project title. Keep the "Getting started" and "How we work" sections until the course ends.
 
-**Project board:** <!-- paste the link to your GitHub Project -->
 **Group members:** <!-- names and GitHub usernames -->
 
 ---
 
-## Setup (once per group, about 5 minutes)
+## Getting started
 
-One group member does steps 1–6. Do them **in this order**.
+Your teacher has already created this repository and your group's project board, connected them, and set up the milestones (M1–M4) and labels. You only need to do the steps below.
 
-1. **Create the repository.** On this template page, click **Use this template → Create a new repository**. Owner: your own account. Visibility: Private.
-2. **Add people to the repository.** Repository → **Settings → Collaborators → Add people**: add every group member and the teacher (`TEACHER-USERNAME`).
-3. **Copy the project board.** Open the course template board: `TEMPLATE-PROJECT-LINK`. Click **⋯ (top right) → Make a copy**. Owner: your own account. Name: `DT002G – Group X`. Tick **Draft issues will be copied**.
-4. **Add people to the board.** In your new board: **⋯ → Settings → Manage access**: add every group member and the teacher with **Write** access.
-5. **Connect the board to the repository.**
-   - Repository → **Projects** tab → **Link a project** → choose your board.
-   - In the board: **⋯ → Workflows → Auto-add to project** → **Edit** → choose your repository, filter `is:issue,pr` → **Save and turn on workflow**.
-6. **Run the course setup.** Repository → **Actions** → **Course setup (run once)** → **Run workflow**. This creates the milestones M1–M4 and the labels. (If Actions asks you to enable workflows, click the green button first.)
+### Every group member
+1. **Accept the invitation.** Check your email, or go to [github.com/miun-vt2027](https://github.com/miun-vt2027) and accept the invitation to the organization.
+2. **Find your board.** In this repository, open the **Projects** tab. Your group's board is listed there. Bookmark it.
+3. **Clone the repository** to your computer.
+4. **Link your commits to your account.** Set your Git email to the email you use on GitHub. Otherwise your commits will not count as yours:
+   ```bash
+   git config --global user.email "you@example.com"
+   ```
 
-Then paste the repository and board links into Section 3 of your Project Proposal.
+### Check together (2 minutes)
+- Under **Issues → Milestones** you can see M1–M4.
+- The board shows the week 5 tasks in the **Todo** column.
+
+If something is missing or you cannot open the repository or the board, contact your teacher.
 
 ---
 
@@ -34,14 +37,16 @@ Requirement issue  →  Task sub-issues  →  Branch  →  Pull request  →  Re
 
 1. **Requirements:** create one issue per SRS requirement with the **Requirement** template.
 2. **Tasks:** break each requirement into tasks with **Create sub-issue**. A task should fit in one week for one person.
-3. **Plan the week:** in the board, set **Assignee**, **Week** (iteration) and **Milestone** for each task you take.
+3. **Plan the week:** on the board, set **Assignee** and **Week** for each task you take. Set the **Milestone** on the issue.
 4. **Work:** move the card to **In progress**. Create a branch for the task, e.g. `12-login-form`.
 5. **Pull request:** open a PR with `Fixes #12` in the description and tick the Definition of Done boxes. Move the card to **Review**.
 6. **Review:** another group member reviews and approves. The **Definition of Done check** must be green.
 7. **Merge:** after merging, the issue closes and the card moves to **Done** automatically. Log your **Hours** on the card.
 
+New issues and pull requests are added to the board automatically.
+
 ### Weekly meeting (15–30 min)
-- Look at the **This week** view: what is done, what is stuck?
+- On the board, type `week:@current` in the filter bar to see this week's tasks: what is done, what is stuck?
 - Plan the next week's tasks.
 - Write decisions or risks as issues with the label `decision` or `risk`.
 
