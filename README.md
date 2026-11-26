@@ -1,67 +1,37 @@
 # DT002G Project – Group X
 
-> Replace this heading with your project title. Keep the "Getting started" and "How we work" sections until the course ends.
+> Replace this heading with your project title, and list your group members below.
 
-**Group members:** <!-- names and GitHub usernames -->
+**Group members:**
 
 ---
+
+## What this repository is for
+
+This repository is your group's workspace for the DT002G project. It holds your code and documentation, and together with your **project board** it is where you plan, track and review your work during the course.
+
+Your teacher follows your progress here. The history of your issues, commits, pull requests and board is also the evidence you will use in the Reflection of your Final Report, so keep it up to date as you work.
 
 ## Getting started
 
-Your teacher has already created this repository and your group's project board, connected them, and set up the milestones (M1–M4) and labels. You only need to do the steps below.
+The repository, the board, the milestones and the labels are already set up for you.
 
-### Every group member
-1. **Accept the invitation.** Check your email, or go to [github.com/miun-vt2027](https://github.com/miun-vt2027) and accept the invitation to the organization.
-2. **Find your board.** In this repository, open the **Projects** tab. Your group's board is listed there. Bookmark it.
-3. **Clone the repository** to your computer.
-4. **Link your commits to your account.** Set your Git email to the email you use on GitHub. Otherwise your commits will not count as yours:
-   ```bash
-   git config --global user.email "you@example.com"
-   ```
+1. Accept the invitation to the course organization (check your email).
+2. Open the **Projects** tab of this repository to find your group's board.
+3. Clone the repository. Make sure the email in your Git settings (`git config user.email`) is one of the emails on your GitHub account, otherwise your commits will not be linked to you.
 
-### Check together (2 minutes)
-- Under **Issues → Milestones** you can see M1–M4.
-- The board shows the week 5 tasks in the **Todo** column.
+## How to use the board
 
-If something is missing or you cannot open the repository or the board, contact your teacher.
+The board is your group's shared plan. If a piece of work is not on the board, it does not exist for the rest of the group.
 
----
+- **Everything is a card.** Each requirement from your SRS becomes an issue, and each requirement is broken down into smaller tasks that one person can finish within a week.
+- **Plan week by week.** At your weekly meeting, look at what was done, what is stuck, and choose the tasks for the coming week. Every task should have someone responsible and a week.
+- **Keep the cards honest.** Move a card when its status changes: from *Todo* to *In progress* when you start, to *Review* when your pull request is ready, and it moves to *Done* by itself when the pull request is merged.
+- **Log your hours** on the cards you work on. You will need them later.
+- **Write down important decisions and risks** as issues, so the group can see why things were done.
 
-## How we work
+## How work gets done
 
-### From requirement to done
+Every change to the code goes through a pull request that is linked to its task and reviewed by another group member before it is merged. A task is only done when it meets your group's **Definition of Done**, as agreed in your Project Proposal.
 
-```
-Requirement issue  →  Task sub-issues  →  Branch  →  Pull request  →  Review  →  Merge  →  Done
-```
-
-1. **Requirements:** create one issue per SRS requirement with the **Requirement** template.
-2. **Tasks:** break each requirement into tasks with **Create sub-issue**. A task should fit in one week for one person.
-3. **Plan the week:** on the board, set **Assignee** and **Week** for each task you take. Set the **Milestone** on the issue.
-4. **Work:** move the card to **In progress**. Create a branch for the task, e.g. `12-login-form`.
-5. **Pull request:** open a PR with `Fixes #12` in the description and tick the Definition of Done boxes. Move the card to **Review**.
-6. **Review:** another group member reviews and approves. The **Definition of Done check** must be green.
-7. **Merge:** after merging, the issue closes and the card moves to **Done** automatically. Log your **Hours** on the card.
-
-New issues and pull requests are added to the board automatically.
-
-### Weekly meeting (15–30 min)
-- On the board, type `week:@current` in the filter bar to see this week's tasks: what is done, what is stuck?
-- Plan the next week's tasks.
-- Write decisions or risks as issues with the label `decision` or `risk`.
-
-### Labels
-
-| Label | Use for |
-|---|---|
-| `requirement` | A requirement from the SRS (parent issue) |
-| `task` | A piece of work, usually a sub-issue of a requirement |
-| `bug` | Something that does not work |
-| `documentation` | README, report or code documentation |
-| `decision` | An important decision and why you made it |
-| `risk` | Something that may delay or threaten the project |
-| `blocked` | Cannot continue until something else is done |
-
-### Changing your Definition of Done
-If your group changes its DoD in the Project Proposal, update the checklists in
-`.github/pull_request_template.md` and `.github/ISSUE_TEMPLATE/task.md` so they match.
+The issue and pull request templates in this repository already contain a Definition of Done checklist. If your group changes its DoD, update those templates (in the `.github` folder) so they match.
