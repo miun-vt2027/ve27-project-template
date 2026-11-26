@@ -1,0 +1,58 @@
+# Course setup — run ONCE after creating your repository from the template.
+# Repository → Actions → "Course setup (run once)" → Run workflow
+# Safe to run again: existing labels are updated, existing milestones are skipped.
+
+name: Course setup (run once)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  issues: write   # needed to create labels and milestones
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      # Milestone due dates (YYYY-MM-DD). Leave empty for no due date.
+      M1_DUE: "2027-02-13"
+      M2_DUE: ""
+      M3_DUE: ""
+      M4_DUE: "2027-03-21"
+
+    steps:
+      - name: Create labels
+        run: |
+          label() { gh label create "$1" --repo "$REPO" --color "$2" --description "$3" --force; }
+          label "requirement"   "1072B9" "Requirement from the SRS (parent issue)"
+          label "task"          "7FB3E0" "A piece of work one person can finish within a week"
+          label "bug"           "D73A4A" "Something is not working"
+          label "documentation" "0075CA" "README, report or code documentation"
+          label "decision"      "5319E7" "An important decision and why it was made"
+          label "risk"          "E99695" "Something that may delay or threaten the project"
+          label "blocked"       "B60205" "Cannot continue until something else is done"
+          echo "Labels ready."
+
+      - name: Create milestones
+        run: |
+          existing=$(gh api "repos/$REPO/milestones?state=all&per_page=100" --jq '.[].title')
+          milestone() {
+            title="$1"; due="$2"; desc="$3"
+            if printf '%s\n' "$existing" | grep -Fxq "$title"; then
+              echo "Already exists: $title"
+              return 0
+            fi
+            args=(-f "title=$title" -f "description=$desc")
+            if [ -n "$due" ]; then
+              args+=(-f "due_on=${due}T12:00:00Z")
+            fi
+            gh api "repos/$REPO/milestones" --method POST "${args[@]}" --silent
+            echo "Created: $title"
+          }
+          milestone "M1 Requirements finalized" "$M1_DUE" "Requirements agreed and documented in the SRS"
+          milestone "M2 Feature complete"       "$M2_DUE" "All planned features are implemented"
+          milestone "M3 Testing complete"       "$M3_DUE" "Testing and validation are done"
+          milestone "M4 Final submission"       "$M4_DUE" "Final report, presentation and repository submitted"
+          echo "Milestones ready."
