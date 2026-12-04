@@ -35,3 +35,12 @@ The board is your group's shared plan. If a piece of work is not on the board, i
 Every change to the code goes through a pull request that is linked to its task and reviewed by another group member before it is merged. A task is only done when it meets your group's **Definition of Done**, as agreed in your Project Proposal.
 
 The issue and pull request templates in this repository already contain a Definition of Done checklist. If your group changes its DoD, update those templates (in the `.github` folder) so they match.
+
+
+## Rules for main
+
+Never commit or push directly to main, from the command line or the GitHub website. Push to your own branch and open a pull request.
+Never force push (git push --force) to main.
+Do not merge a pull request while the "Definition of Done check" is red.
+
+Breaking these rules is visible in your repository history and is taken into account in grading.
